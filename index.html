@@ -225,26 +225,43 @@
   .overlay.open{ opacity:1; pointer-events:auto }
   .drawer{
     position:fixed; top:0; bottom:0; inset-inline-start:0; width:min(440px, 94vw); z-index:90;
-    background:var(--cream); color:var(--ink); transform:translateX(110%); transition:transform .28s ease;
+    height:100dvh; max-height:100dvh;
+    background:var(--cream); color:var(--ink); transform:translateX(110%);
+    visibility:hidden; pointer-events:none;
+    transition:transform .28s ease, visibility 0s linear .28s;
     display:flex; flex-direction:column; box-shadow:var(--shadow);
   }
-  .drawer.open{ transform:translateX(0) }
+  .drawer.open{ transform:translateX(0); visibility:visible; pointer-events:auto; transition:transform .28s ease, visibility 0s }
   .drawer header{
+    flex:none;
     padding:16px 18px; background:linear-gradient(180deg, var(--red-bright), var(--red)); color:#fff;
     display:flex; align-items:center; gap:10px;
   }
   .drawer header h2{ margin:0; font-size:1.2rem; font-weight:900; flex:1 }
-  .drawer header button{ background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.4); color:#fff; width:40px; height:40px; min-height:40px; border-radius:10px; cursor:pointer; font-size:1.1rem }
-  .drawer .body{ flex:1; overflow-y:auto; padding:14px 18px }
-  .cline{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px dashed rgba(122,74,53,.3) }
-  .cline .nm{ flex:1 }
+  .drawer header .hsub{ display:block; font-size:.78rem; font-weight:700; opacity:.9; margin-top:2px }
+  .drawer header button{ background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.4); color:#fff; width:40px; height:40px; min-height:40px; border-radius:10px; cursor:pointer; font-size:1.1rem; flex:none }
+  /* Everything below the header scrolls together: items first, then the
+     name / phone / address form — so the form never hides the order. */
+  .drawer-scroll{
+    flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    display:flex; flex-direction:column;
+  }
+  .drawer .body{ flex:none; overflow:visible; padding:14px 18px 6px }
+  .drawer .scroll-hint{
+    flex:none; text-align:center; color:var(--ink-soft); font-size:.82rem; font-weight:700;
+    padding:8px 18px 2px; line-height:1.7;
+  }
+  .cline{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px dashed rgba(122,74,53,.3); flex-wrap:wrap }
+  .cline .nm{ flex:1 1 140px; min-width:0 }
   .cline .nm b{ display:block; font-size:.98rem; line-height:1.5 }
   .cline .nm span{ color:var(--red); font-weight:900; font-size:.9rem }
   .cline .qty-ctl{ display:inline-flex; background:#efe0bd }
   .cline .qty-ctl .n{ color:var(--ink) }
   .cline .qty-ctl button{ width:34px; height:34px; min-height:34px; font-size:1rem }
   .cline .lt{ font-weight:900; min-width:64px; text-align:left; font-size:.95rem }
-  .drawer .form{ padding:14px 18px 18px; border-top:2px solid rgba(201,143,10,.4); background:#fffaf0 }
+  .drawer .form{ flex:none; padding:14px 18px calc(22px + env(safe-area-inset-bottom)); border-top:2px solid rgba(201,143,10,.4); background:#fffaf0; margin-top:10px }
+  .drawer .form .form-title{ font-weight:900; font-size:1rem; margin:0 0 2px; color:var(--ink) }
   .drawer .form label{ display:block; font-weight:800; font-size:.88rem; margin:10px 0 5px }
   .drawer .form input, .drawer .form textarea{
     width:100%; border:1px solid #d9c08a; border-radius:12px; padding:11px 13px; font-size:1rem; background:#fff; color:var(--ink); outline:none;
@@ -390,11 +407,14 @@
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="سلة الطلب">
   <header>
-    <h2>طلبك</h2>
+    <h2>طلبك<span class="hsub" id="drawerSub">راجع أصنافك وعدّلها، وبعدين كمّل بياناتك تحت</span></h2>
     <button type="button" id="closeCart" aria-label="إغلاق السلة">✕</button>
   </header>
+  <div class="drawer-scroll" id="drawerScroll">
   <div class="body" id="cartBody"></div>
+  <p class="scroll-hint" id="scrollHint">↓ كمّل لتحت عشان تكتب الاسم والعنوان وتأكّد الطلب ↓</p>
   <div class="form" id="cartForm">
+    <p class="form-title">بيانات التوصيل</p>
     <div class="total-row"><span>الإجمالي</span><span class="v" id="drawerTotal">٠ جنيه</span></div>
     <label for="fName">الاسم</label>
     <input id="fName" type="text" placeholder="اسمك الكريم" autocomplete="name" />
@@ -410,6 +430,7 @@
       ابعت الطلب على واتساب
     </button>
     <a class="call-order" href="tel:01150278686">أو اطلب بالتليفون: <span dir="ltr">0115 027 8686</span></a>
+  </div>
   </div>
 </aside>
 
@@ -558,6 +579,14 @@ function syncUI(){
   document.getElementById('barCount').textContent = t.count + (t.count === 1 ? ' صنف' : ' أصناف') + ' في السلة';
   document.getElementById('cartBar').classList.toggle('show', t.count > 0);
   document.getElementById('drawerTotal').textContent = fmt(t.total);
+  var sub = document.getElementById('drawerSub');
+  if(sub) sub.textContent = t.count > 0
+    ? (t.count + (t.count === 1 ? ' صنف' : ' أصناف') + ' في السلة — راجعها وعدّلها، وبياناتك تحت')
+    : 'راجع أصنافك وعدّلها، وبعدين كمّل بياناتك تحت';
+  var hint = document.getElementById('scrollHint');
+  if(hint) hint.style.display = t.count > 0 ? 'block' : 'none';
+  var form = document.getElementById('cartForm');
+  if(form) form.style.display = t.count > 0 ? 'block' : 'none';
   // update qty controls in menu
   document.querySelectorAll('[data-ctl]').forEach(function(el){
     var k = el.getAttribute('data-ctl');
@@ -610,6 +639,8 @@ function openCart(){
   document.getElementById('drawer').classList.add('open');
   document.getElementById('overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  var sc = document.getElementById('drawerScroll');
+  if(sc) sc.scrollTop = 0;
 }
 function closeCartFn(){
   document.getElementById('drawer').classList.remove('open');
