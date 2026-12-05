@@ -48,27 +48,32 @@
           --chip-active-text: #1C1917;
         }
       }
-      html { font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; overflow-x: clip; }
       button, select, input, textarea { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-      button, [role="button"], select, input { min-height: 2.25rem; font-family: inherit; }
+      body { margin: 0; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; height: 100vh; height: 100dvh; width: 100%; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+      button, [role="button"], select, input { min-height: 2rem; font-family: inherit; }
       button { cursor: pointer; }
       h1, h2, h3, p { margin: 0; }
 
-      .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
-      .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem; }
-      .top-inner { padding: 1rem 0 0.75rem; }
-      .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-      .title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-      .subtitle { font-size: 0.75rem; color: var(--dim); margin-top: 0.15rem; }
-      .btn-add { background: var(--accent); color: #fff; border: none; font-size: 0.875rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 999px; white-space: nowrap; }
+      .topbar { position: sticky; top: 0; z-index: 20; width: 100%; min-width: 0; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+      .wrap { max-width: 48rem; width: 100%; min-width: 0; margin: 0 auto; padding: 0 0.75rem; }
+      .top-inner { padding: 0.6rem 0 0.5rem; }
+      .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+      .title-row > div { min-width: 0; }
+      .title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+      .subtitle { font-size: 0.68rem; color: var(--dim); margin-top: 0.1rem; }
+      .btn-add { background: var(--accent); color: #fff; border: none; font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 999px; white-space: nowrap; }
       .btn-add:active { transform: scale(0.98); }
+      .title-actions { display: flex; align-items: flex-start; gap: 0.4rem; flex-shrink: 0; }
+      .excel-btn { min-width: 2.4rem; height: 2rem; min-height: 2rem; padding: 0 0.45rem; display: grid; place-items: center; background: #217346; border: none; border-radius: 0.55rem; color: #fff; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1; }
+      .excel-btn:active { transform: scale(0.94); }
 
-      .counters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
-      .counter { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 0.6rem 0.25rem; text-align: center; color: var(--text); }
+      .counters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.5rem; }
+      .counter { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.4rem 0.2rem; text-align: center; color: var(--text); min-width: 0; }
       .counter:active { transform: scale(0.98); }
-      .counter .num { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
-      .counter .lbl { font-size: 0.68rem; color: var(--dim); line-height: 1.25; margin-top: 0.15rem; }
+      .counter .num { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+      .counter .lbl { font-size: 0.62rem; color: var(--dim); line-height: 1.25; margin-top: 0.1rem; }
       .counter.low { background: var(--amber-bg); border-color: var(--gold); }
       .counter.low .num { color: var(--amber); }
       .counter.low .lbl { color: var(--amber); }
@@ -76,129 +81,135 @@
       .counter.out .num { color: var(--red); }
       .counter.out .lbl { color: var(--red); }
 
-      .conn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
-      .conn-chip { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); max-width: 100%; }
-      .conn-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+      .conn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.5rem; }
+      .conn-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.66rem; font-weight: 600; padding: 0.28rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); max-width: 100%; }
+      .conn-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
       .conn-chip.online .conn-dot { background: var(--green); }
       .conn-chip.online { color: var(--green); border-color: var(--green); }
       .conn-chip.denied .conn-dot { background: var(--amber); }
       .conn-chip.denied { color: var(--amber); border-color: var(--gold); }
       .conn-chip.loading .conn-dot { background: var(--gold); }
-      .mini-btn { font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); min-height: 2rem; }
+      .mini-btn { font-size: 0.66rem; font-weight: 600; padding: 0.28rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); min-height: 1.8rem; }
       .mini-btn:active { transform: scale(0.97); }
 
-      main { padding: 0.75rem 0 1.25rem; }
-      #app { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-      .search-row { display: flex; gap: 0.5rem; }
-      .search-input { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.875rem; outline: none; color: var(--text); min-width: 0; }
+      main { padding: 0.5rem 0 1rem; }
+      #app { flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%; overflow-y: auto; overflow-x: hidden; overflow-x: clip; }
+      #stock-top { min-width: 0; max-width: 100%; }
+      .search-row { display: flex; gap: 0.5rem; min-width: 0; }
+      .search-input { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.8rem; outline: none; color: var(--text); min-width: 0; }
       .search-input:focus { border-color: var(--gold); }
-      .chips { display: flex; gap: 0.5rem; margin-top: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+      .chips { display: flex; flex-wrap: nowrap; gap: 0.4rem; margin-top: 0.4rem; width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-behavior: smooth; direction: rtl; }
       .chips::-webkit-scrollbar { display: none; }
-      .chip { flex-shrink: 0; font-size: 0.75rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); min-height: 2rem; }
+      .chip { flex: 0 0 auto; white-space: nowrap; font-size: 0.68rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--dim); min-height: 1.8rem; }
       .chip.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: transparent; }
 
-      .section-head { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
-      .section-head h2 { font-size: 0.95rem; font-weight: 700; }
-      .section-count { font-size: 0.68rem; font-weight: 600; color: var(--dim); background: var(--surface2); border: 1px solid var(--border); padding: 0.1rem 0.5rem; border-radius: 999px; }
+      .section-head { display: flex; align-items: center; gap: 0.45rem; margin: 0.7rem 0 0.4rem; min-width: 0; }
+      .section-head h2 { font-size: 0.85rem; font-weight: 700; }
+      .section-count { font-size: 0.62rem; font-weight: 600; color: var(--dim); background: var(--surface2); border: 1px solid var(--border); padding: 0.08rem 0.45rem; border-radius: 999px; }
       .section-line { flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--gold) 50%, transparent); }
-      .cards { display: grid; gap: 0.6rem; }
-      @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+      .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+      @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 0.85rem; }
-      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-      .card-name { font-weight: 700; font-size: 0.95rem; line-height: 1.4; }
-      .card-meta { font-size: 0.68rem; color: var(--dim); margin-top: 0.15rem; }
-      .badge { flex-shrink: 0; font-size: 0.68rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.6rem; min-width: 0; }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; }
+      .card-top > div { min-width: 0; }
+      .card-name { font-weight: 700; font-size: 0.85rem; line-height: 1.35; }
+      .card-meta { font-size: 0.62rem; color: var(--dim); margin-top: 0.1rem; }
+      .badge { flex-shrink: 0; font-size: 0.62rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 999px; border: 1px solid; }
+      .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-inline-end: 0.35rem; vertical-align: middle; flex-shrink: 0; }
+      .dot.low { background: #F97316; }
+      .dot.out { background: var(--red); }
       .badge.ok { background: var(--green-bg); color: var(--green); border-color: var(--green); }
       .badge.low { background: var(--amber-bg); color: var(--amber); border-color: var(--gold); }
       .badge.out { background: var(--red-bg); color: var(--red); border-color: var(--red); }
-      .stock-row { display: flex; align-items: flex-end; gap: 0.4rem; margin-top: 0.5rem; }
-      .stock-num { font-size: 1.75rem; line-height: 1; font-weight: 700; }
+      .stock-row { display: flex; align-items: flex-end; gap: 0.35rem; margin-top: 0.35rem; }
+      .stock-num { font-size: 1.3rem; line-height: 1; font-weight: 700; }
       .stock-num.out { color: var(--red); }
       .stock-num.low { color: var(--amber); }
-      .stock-unit { font-size: 0.875rem; color: var(--dim); padding-bottom: 0.15rem; }
-      .bar { height: 0.4rem; background: var(--surface2); border-radius: 999px; margin-top: 0.5rem; overflow: hidden; }
+      .stock-unit { font-size: 0.75rem; color: var(--dim); padding-bottom: 0.1rem; }
+      .bar { height: 0.32rem; background: var(--surface2); border-radius: 999px; margin-top: 0.35rem; overflow: hidden; }
       .bar-fill { height: 100%; border-radius: 999px; }
       .bar-fill.ok { background: var(--green); }
       .bar-fill.low { background: var(--amber); }
       .bar-fill.out { background: var(--red); }
-      .card-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-      .btn-in { flex: 1; background: #15803D; color: #fff; border: none; font-size: 0.875rem; font-weight: 700; padding: 0.5rem; border-radius: 999px; }
-      .btn-out { flex: 1; background: var(--accent); color: #fff; border: none; font-size: 0.875rem; font-weight: 700; padding: 0.5rem; border-radius: 999px; }
+      .card-actions { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+      .card-actions > button { min-width: 0; }
+      .btn-in { flex: 1; background: #15803D; color: #fff; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.38rem; border-radius: 999px; }
+      .btn-out { flex: 1; background: var(--accent); color: #fff; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.38rem; border-radius: 999px; }
       .btn-out:disabled { opacity: 0.4; }
-      .btn-edit { padding: 0.5rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.875rem; font-weight: 600; color: var(--text); }
+      .btn-edit { padding: 0.38rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.8rem; font-weight: 600; color: var(--text); }
 
-      .empty { text-align: center; padding: 3.5rem 1rem; }
-      .empty .big { font-weight: 700; font-size: 1.05rem; }
-      .empty .small { font-size: 0.875rem; color: var(--dim); margin-top: 0.3rem; }
-      .msg { text-align: center; font-size: 0.875rem; color: var(--dim); padding: 3rem 1rem; }
+      .empty { text-align: center; padding: 2.5rem 1rem; }
+      .empty .big { font-weight: 700; font-size: 0.95rem; }
+      .empty .small { font-size: 0.8rem; color: var(--dim); margin-top: 0.25rem; }
+      .msg { text-align: center; font-size: 0.8rem; color: var(--dim); padding: 2.25rem 1rem; }
       .msg.err { color: var(--red); }
 
-      .banner { border-radius: 1rem; padding: 1rem; margin-top: 0.75rem; border: 1px solid var(--gold); background: var(--amber-bg); }
-      .banner h2 { font-size: 0.95rem; font-weight: 700; color: var(--amber); }
-      .banner p, .banner li { font-size: 0.82rem; line-height: 1.7; }
+      .banner { border-radius: 0.8rem; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--gold); background: var(--amber-bg); }
+      .banner h2 { font-size: 0.85rem; font-weight: 700; color: var(--amber); }
+      .banner p, .banner li { font-size: 0.76rem; line-height: 1.65; }
       .banner ol { margin: 0.5rem 0; padding-inline-start: 1.2rem; }
       .rules-box { direction: ltr; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.7rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0; color: var(--text); }
       .banner .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
       .btn-dark { background: var(--chip-active-bg); color: var(--chip-active-text); border: none; font-size: 0.8rem; font-weight: 700; padding: 0.55rem 1rem; border-radius: 999px; }
       .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; padding: 0.55rem 1rem; border-radius: 999px; }
 
-      .view-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
-      .view-head h2 { font-size: 1.05rem; font-weight: 700; }
-      .back-btn { font-size: 0.8rem; font-weight: 700; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+      .view-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+      .view-head h2 { font-size: 0.95rem; font-weight: 700; }
+      .back-btn { font-size: 0.74rem; font-weight: 700; padding: 0.38rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 
-      .hint { font-size: 0.68rem; color: var(--dim); text-align: center; margin-top: 0.5rem; }
-      .hist-group { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; margin-bottom: 0.5rem; }
-      .hist-head { width: 100%; padding: 0.75rem 0.85rem; display: flex; align-items: center; gap: 0.75rem; text-align: right; background: none; border: none; color: var(--text); }
-      .hist-ico { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; font-size: 1rem; font-weight: 700; }
+      .hint { font-size: 0.64rem; color: var(--dim); text-align: center; margin-top: 0.4rem; }
+      .hist-group { background: var(--surface); border: 1px solid var(--border); border-radius: 0.8rem; overflow: hidden; margin-bottom: 0.4rem; }
+      .hist-head { width: 100%; padding: 0.55rem 0.65rem; display: flex; align-items: center; gap: 0.55rem; text-align: right; background: none; border: none; color: var(--text); }
+      .hist-ico { width: 1.9rem; height: 1.9rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; font-size: 0.85rem; font-weight: 700; }
       .hist-ico.in { background: var(--green-bg); color: var(--green); }
       .hist-ico.out { background: var(--red-bg); color: var(--red); }
       .hist-main { flex: 1; min-width: 0; }
-      .hist-title { display: block; font-weight: 700; font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .hist-sub { display: block; font-size: 0.68rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .hist-caret { flex-shrink: 0; color: var(--dim); font-size: 0.75rem; font-weight: 700; }
-      .hist-detail { border-top: 1px solid var(--border); padding: 0.5rem 0.85rem; display: grid; gap: 0.35rem; background: color-mix(in srgb, var(--bg) 60%, transparent); }
-      .hist-move { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; }
-      .hist-time { font-size: 0.75rem; font-weight: 700; flex-shrink: 0; width: 4rem; }
-      .hist-desc { flex: 1; min-width: 0; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .btn-del { flex-shrink: 0; font-size: 0.68rem; font-weight: 600; color: var(--red); border: 1px solid var(--red); background: none; padding: 0.3rem 0.6rem; border-radius: 999px; min-height: 2rem; }
-      .btn-del-confirm { flex-shrink: 0; font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--red); border: none; padding: 0.3rem 0.6rem; border-radius: 999px; min-height: 2rem; }
-      .btn-del-cancel { flex-shrink: 0; font-size: 0.68rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0.3rem 0.6rem; border-radius: 999px; min-height: 2rem; }
-      .day-head { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
-      .day-head h3 { font-size: 0.875rem; font-weight: 700; }
+      .hist-title { display: block; font-weight: 700; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hist-sub { display: block; font-size: 0.62rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hist-caret { flex-shrink: 0; color: var(--dim); font-size: 0.68rem; font-weight: 700; }
+      .hist-detail { border-top: 1px solid var(--border); padding: 0.4rem 0.65rem; display: grid; gap: 0.3rem; background: color-mix(in srgb, var(--bg) 60%, transparent); }
+      .hist-move { display: flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0; }
+      .hist-time { font-size: 0.7rem; font-weight: 700; flex-shrink: 0; width: 3.6rem; }
+      .hist-desc { flex: 1; min-width: 0; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .btn-del { flex-shrink: 0; font-size: 0.64rem; font-weight: 600; color: var(--red); border: 1px solid var(--red); background: none; padding: 0.25rem 0.55rem; border-radius: 999px; min-height: 1.8rem; }
+      .btn-del-confirm { flex-shrink: 0; font-size: 0.64rem; font-weight: 700; color: #fff; background: var(--red); border: none; padding: 0.25rem 0.55rem; border-radius: 999px; min-height: 1.8rem; }
+      .btn-del-cancel { flex-shrink: 0; font-size: 0.64rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0.25rem 0.55rem; border-radius: 999px; min-height: 1.8rem; }
+      .day-head { display: flex; align-items: center; gap: 0.45rem; margin: 0.7rem 0 0.4rem; }
+      .day-head h3 { font-size: 0.8rem; font-weight: 700; }
 
       .modal-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.5); display: flex; align-items: flex-end; justify-content: center; }
       @media (min-width: 640px) { .modal-bg { align-items: center; padding: 1rem; } }
-      .modal { background: var(--surface); width: 100%; max-width: 28rem; border-radius: 1.5rem 1.5rem 0 0; max-height: 92vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
-      @media (min-width: 640px) { .modal { border-radius: 1.5rem; } }
-      .modal-head { position: sticky; top: 0; background: var(--surface); padding: 1rem 1.25rem 0.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); z-index: 1; }
-      .modal-head h2 { font-weight: 700; font-size: 1.1rem; }
-      .modal-x { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface2); border: none; font-size: 1rem; color: var(--text); }
-      .modal-body { padding: 1rem 1.25rem 1.25rem; display: grid; gap: 0.85rem; }
-      .field label { font-size: 0.875rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
-      .field input, .field select { width: 100%; border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.6rem 0.75rem; background: var(--bg); color: var(--text); outline: none; font-size: 0.95rem; }
+      .modal { background: var(--surface); width: 100%; max-width: 26rem; border-radius: 1.25rem 1.25rem 0 0; max-height: 92vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
+      @media (min-width: 640px) { .modal { border-radius: 1.25rem; } }
+      .modal-head { position: sticky; top: 0; background: var(--surface); padding: 0.75rem 1rem 0.4rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); z-index: 1; }
+      .modal-head h2 { font-weight: 700; font-size: 0.98rem; }
+      .modal-x { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface2); border: none; font-size: 0.9rem; color: var(--text); }
+      .modal-body { padding: 0.8rem 1rem 1rem; display: grid; gap: 0.7rem; }
+      .field label { font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem; }
+      .field input, .field select { width: 100%; border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.5rem 0.65rem; background: var(--bg); color: var(--text); outline: none; font-size: 0.88rem; }
       .field input:focus, .field select:focus { border-color: var(--gold); }
-      .field .note { font-size: 0.68rem; color: var(--dim); margin-top: 0.3rem; line-height: 1.6; }
-      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-      .stock-note { font-size: 0.875rem; background: var(--surface2); border-radius: 0.75rem; padding: 0.6rem 0.75rem; line-height: 1.7; }
-      .form-err { font-size: 0.875rem; color: var(--red); font-weight: 600; }
-      .btn-submit { width: 100%; color: #fff; border: none; font-weight: 700; padding: 0.8rem; border-radius: 999px; font-size: 0.95rem; }
+      .field .note { font-size: 0.64rem; color: var(--dim); margin-top: 0.25rem; line-height: 1.6; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+      .stock-note { font-size: 0.8rem; background: var(--surface2); border-radius: 0.65rem; padding: 0.5rem 0.65rem; line-height: 1.65; }
+      .form-err { font-size: 0.8rem; color: var(--red); font-weight: 600; }
+      .btn-submit { width: 100%; color: #fff; border: none; font-weight: 700; padding: 0.65rem; border-radius: 999px; font-size: 0.88rem; }
       .btn-submit:disabled { opacity: 0.5; }
       .btn-submit.red { background: var(--accent); }
       .btn-submit.green { background: #15803D; }
       .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-      .type-btn { padding: 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--surface); color: var(--dim); }
+      .type-btn { padding: 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; border: 1px solid var(--border); background: var(--surface); color: var(--dim); }
       .type-btn.on-in { background: #15803D; color: #fff; border-color: transparent; }
       .type-btn.on-out { background: var(--accent); color: #fff; border-color: transparent; }
-      .btn-delete-item { width: 100%; background: none; border: none; color: var(--red); font-weight: 600; padding: 0.5rem; font-size: 0.875rem; }
-      .confirm-box { background: var(--red-bg); border: 1px solid var(--red); border-radius: 1rem; padding: 0.85rem; text-align: center; }
-      .confirm-box p { font-size: 0.875rem; font-weight: 600; color: var(--red); line-height: 1.7; }
-      .confirm-box .row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
-      .confirm-box .yes { flex: 1; background: var(--red); color: #fff; border: none; font-weight: 700; padding: 0.55rem; border-radius: 999px; font-size: 0.875rem; }
-      .confirm-box .no { flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; padding: 0.55rem; border-radius: 999px; font-size: 0.875rem; }
+      .btn-delete-item { width: 100%; background: none; border: none; color: var(--red); font-weight: 600; padding: 0.45rem; font-size: 0.8rem; }
+      .confirm-box { background: var(--red-bg); border: 1px solid var(--red); border-radius: 0.8rem; padding: 0.7rem; text-align: center; }
+      .confirm-box p { font-size: 0.8rem; font-weight: 600; color: var(--red); line-height: 1.65; }
+      .confirm-box .row { display: flex; gap: 0.45rem; margin-top: 0.5rem; }
+      .confirm-box .yes { flex: 1; background: var(--red); color: #fff; border: none; font-weight: 700; padding: 0.45rem; border-radius: 999px; font-size: 0.8rem; }
+      .confirm-box .no { flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; padding: 0.45rem; border-radius: 999px; font-size: 0.8rem; }
 
       .toast { position: fixed; bottom: 1.5rem; inset-inline: 0; z-index: 50; display: flex; justify-content: center; pointer-events: none; padding: 0 1rem; }
-      .toast span { background: var(--chip-active-bg); color: var(--chip-active-text); font-size: 0.82rem; font-weight: 600; padding: 0.6rem 1.1rem; border-radius: 999px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+      .toast span { background: var(--chip-active-bg); color: var(--chip-active-text); font-size: 0.76rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 999px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
     </style>
   </head>
   <body>
@@ -209,7 +220,10 @@
             <h1 class="title">جرد المخزون</h1>
             <p class="subtitle">خامات كشري أفندينا — دخول وخروج ومتبقي</p>
           </div>
-          <button class="btn-add" data-action="add-item" aria-label="إضافة صنف جديد">+ صنف جديد</button>
+          <div class="title-actions">
+            <button class="excel-btn" data-action="export-excel" aria-label="تصدير المخزون لملف اكسل" title="تصدير اكسل">XLS</button>
+            <button class="btn-add" data-action="add-item" aria-label="إضافة صنف جديد">+ صنف جديد</button>
+          </div>
         </div>
         <div class="counters" id="counters"></div>
         <div class="conn-row" id="conn-row"></div>
@@ -234,7 +248,7 @@
       var SECTION_ORDER = ["المكرونات", "بقوليات", "اللحوم", "علب", "فويل و غطا و م و ش", "شنط", "لوازم محل", "إضافات", "السوق"];
       var UNITS = ["شوال", "شكارة", "بكته", "أكياس", "كرتونه", "قفص", "كيلو"];
       var CATEGORIES = ["المكرونات", "بقوليات", "اللحوم", "علب", "فويل و غطا و م و ش", "شنط", "لوازم محل", "إضافات", "السوق", "عام"];
-      var CATALOG_VERSION = 2;
+      var CATALOG_VERSION = 3;
       var IN_REASONS = ["شراء", "مرتجع", "رصيد افتتاحي", "تحويل"];
       var OUT_REASONS = ["استهلاك", "هدر / تالف", "مرتجع للمورد", "تحويل"];
 
@@ -417,19 +431,54 @@
           return res.json().catch(function () { return null; });
         });
       }
-      // حفظ تعديلات — بيشتغل بس لو الاتصال شغال؛ في وضع الجلسة التعديلات بتفضل في الذاكرة
+      // حفظ التعديلات في قاعدة البيانات (نود inventory في مشروع koshari-afandina).
+      // أي تعديل (دخول / خروج / تعديل / حذف) بيتحط في طابور الحفظ وبيتبعت PATCH
+      // على طول؛ لو الاتصال واقع وقتها، الطابور بيحتفظ بالتعديل وبيتبعت تلقائياً
+      // أول ما الاتصال يرجع — الحركة مش بتضيع ولا بتفضل في الذاكرة بس.
+      var pendingPaths = {};
+      var flushBusy = false;
       function dbPatch(paths) {
-        if (state.conn !== "online") return Promise.resolve();
-        return dbFetch("PATCH", paths).catch(function (err) {
-          if (err && err.code === "denied") { setConn("denied"); }
-          else { setConn("error"); }
-          toast("مشكلة في الحفظ على قاعدة البيانات");
+        for (var k in paths) {
+          if (Object.prototype.hasOwnProperty.call(paths, k)) pendingPaths[k] = paths[k];
+        }
+        return flushPending();
+      }
+      function flushPending() {
+        var keys = Object.keys(pendingPaths);
+        if (!keys.length) return Promise.resolve(true);
+        if (flushBusy) return Promise.resolve(false);
+        flushBusy = true;
+        var snapshot = {};
+        keys.forEach(function (k) { snapshot[k] = pendingPaths[k]; });
+        return dbFetch("PATCH", snapshot).then(function () {
+          keys.forEach(function (k) { if (pendingPaths[k] === snapshot[k]) delete pendingPaths[k]; });
+          flushBusy = false;
+          if (state.conn !== "online") setConn("online");
+          // لو اتجمعت تعديلات جديدة أثناء الحفظ، ابعتها هي كمان
+          if (Object.keys(pendingPaths).length) return flushPending();
+          return true;
+        }).catch(function (err) {
+          flushBusy = false;
+          setConn(err && err.code === "denied" ? "denied" : "error");
+          scheduleRetry();
+          return false;
         });
+      }
+      // إعادة محاولة الاتصال تلقائياً كل 8 ثواني لحد ما يرجع
+      var retryTimer = null;
+      function scheduleRetry() {
+        if (retryTimer) return;
+        retryTimer = setTimeout(function () {
+          retryTimer = null;
+          if (state.conn !== "online" && !modal) loadFromDb();
+        }, 8000);
       }
       function loadFromDb() {
         state.conn = state.loaded ? state.conn : "loading";
         renderConn();
-        return fetch(DB_URL).then(function (res) {
+        // أي تعديلات مستنية الحفظ بتتبعت الأول قبل ما نقرا نسخة القاعدة
+        var first = Object.keys(pendingPaths).length ? flushPending() : Promise.resolve(true);
+        return first.then(function () { return fetch(DB_URL); }).then(function (res) {
           if (res.status === 401 || res.status === 403) { var e = new Error("denied"); e.code = "denied"; throw e; }
           if (!res.ok) throw new Error("http " + res.status);
           return res.json();
@@ -453,6 +502,7 @@
             applyData(seedData());
           }
           setConn(err && err.code === "denied" ? "denied" : "error");
+          scheduleRetry();
           renderAll();
         });
       }
@@ -520,6 +570,7 @@
         if (!state.loaded) { app.innerHTML = '<p class="msg">بنحمّل المخزون…</p>'; return; }
         if (state.view === "history") app.innerHTML = historyHtml();
         else app.innerHTML = stockHtml();
+        fixStripStart();
       }
 
       function stockHtml() {
@@ -564,7 +615,7 @@
         var pct = it.min > 0 ? Math.min(100, Math.max(0, (it.stock / (it.min * 2)) * 100)) : 100;
         var w = st === "out" ? 0 : Math.max(6, pct);
         return '<article class="card">' +
-          '<div class="card-top"><div><h3 class="card-name">' + esc(it.name) + '</h3>' +
+          '<div class="card-top"><div><h3 class="card-name">' + (st !== "ok" ? '<span class="dot ' + st + '" aria-hidden="true"></span>' : "") + esc(it.name) + '</h3>' +
           '<p class="card-meta">' + esc(it.cat) + " • حد أدنى " + fmt(it.min) + " " + esc(it.unit) + (it.price ? " • آخر سعر " + fmtMoney(it.price) + " ج" : "") + "</p></div>" +
           '<span class="badge ' + st + '">' + statusLabel(st) + "</span></div>" +
           '<div class="stock-row"><span class="stock-num ' + st + '">' + fmt(it.stock) + '</span><span class="stock-unit">' + esc(it.unit) + " متبقي</span></div>" +
@@ -582,7 +633,7 @@
         [["all", "الكل"], ["in", "دخول"], ["out", "خروج"]].forEach(function (f) {
           html += '<button class="chip' + (state.histFilter === f[0] ? " active" : "") + '" data-action="hist-filter" data-f="' + f[0] + '" aria-pressed="' + (state.histFilter === f[0]) + '">' + f[1] + "</button>";
         });
-        html += '</div><p class="hint" style="text-align:right;margin:0.5rem 0 0">السجل مجمّع بإجمالي كل يوم لكل صنف — دوس على أي سطر عشان تشوف الحركات بالساعة.</p>';
+        html += '</div><p class="hint" style="text-align:right;margin:0.5rem 0 0">السجل محفوظ ومجمّع يوم بيومه — دوس على أي سطر عشان تشوف التفاصيل والأرقام من جوّه.</p>';
 
         var filtered = state.movements.filter(function (m) { return state.histFilter === "all" || m.type === state.histFilter; });
         if (filtered.length === 0) {
@@ -613,11 +664,12 @@
             html += '<div class="hist-group">' +
               '<button class="hist-head" data-action="hist-expand" data-key="' + esc(g.key) + '" aria-expanded="' + expanded + '">' +
               '<span class="hist-ico ' + g.type + '" aria-hidden="true">' + (g.type === "in" ? "↓" : "↑") + "</span>" +
-              '<span class="hist-main"><span class="hist-title">' + esc(g.itemName) + " — " + (g.type === "in" ? "دخول" : "خروج") + " " + fmt(g.totalQty) + (unit ? " " + esc(unit) : "") + "</span>" +
-              '<span class="hist-sub">إجمالي اليوم • ' + g.moves.length + (g.moves.length === 1 ? " حركة" : " حركات") + (g.hasCost ? " • " + fmtMoney(g.totalCost) + " ج" : "") + "</span></span>" +
+              '<span class="hist-main"><span class="hist-title">' + esc(g.itemName) + " — " + (g.type === "in" ? "دخول" : "خروج") + "</span>" +
+              '<span class="hist-sub">إجمالي اليوم — دوس لعرض التفاصيل</span></span>' +
               '<span class="hist-caret" aria-hidden="true">' + (expanded ? "▲" : "▼") + "</span></button>";
             if (expanded) {
               html += '<div class="hist-detail">';
+              html += '<div class="hist-move" style="font-weight:700;border-bottom:1px dashed var(--border);padding-bottom:0.35rem"><span class="hist-desc">إجمالي اليوم: ' + fmt(g.totalQty) + (unit ? " " + esc(unit) : "") + " • " + g.moves.length + (g.moves.length === 1 ? " حركة" : " حركات") + (g.hasCost ? " • " + fmtMoney(g.totalCost) + " ج" : "") + "</span></div>";
               g.moves.forEach(function (m) {
                 html += '<div class="hist-move"><span class="hist-time">' + fmtTime(m.ts) + '</span>' +
                   '<span class="hist-desc">' + fmt(m.qty) + (unit ? " " + esc(unit) : "") + " • " + esc(m.reason) + (m.note ? " • " + esc(m.note) : "") + (m.total ? " • " + fmtMoney(m.total) + " ج" : "") + "</span>";
@@ -732,8 +784,9 @@
           paths["items/" + it.id] = { name: it.name, unit: it.unit, stock: it.stock, min: it.min, price: it.price, cat: it.cat, sort: it.sort };
           // تحديث اسم الصنف في حركاته القديمة
           state.movements.forEach(function (m) { if (m.itemId === it.id) m.itemName = name; });
-          dbPatch(paths);
-          toast("اتحفظ التعديل");
+          dbPatch(paths).then(function (saved) {
+            toast(saved ? "اتحفظ التعديل في قاعدة البيانات" : "اتعدّل هنا بس لسه متحفظش في قاعدة البيانات — هيتحفظ أول ما الاتصال يرجع");
+          });
         } else {
           var maxSort = -1;
           state.items.forEach(function (i) { if (i.sort > maxSort) maxSort = i.sort; });
@@ -748,8 +801,9 @@
             state.movements.unshift(mv);
             paths["movements/" + mid] = { itemId: id, itemName: name, type: "in", qty: init, price: price, total: mv.total, reason: "رصيد افتتاحي", note: "", ts: mv.ts };
           }
-          dbPatch(paths);
-          toast("اتضاف الصنف");
+          dbPatch(paths).then(function (saved) {
+            toast(saved ? "اتضاف الصنف واتحفظ في قاعدة البيانات" : "اتضاف هنا بس لسه متحفظش في قاعدة البيانات — هيتحفظ أول ما الاتصال يرجع");
+          });
         }
         closeModal();
         renderAll();
@@ -763,8 +817,9 @@
         state.movements.forEach(function (m) { if (m.itemId === it.id) paths["movements/" + m.id] = null; });
         state.movements = state.movements.filter(function (m) { return m.itemId !== it.id; });
         state.items = state.items.filter(function (i) { return i.id !== it.id; });
-        dbPatch(paths);
-        toast("اتحذف الصنف");
+        dbPatch(paths).then(function (saved) {
+          toast(saved ? "اتحذف الصنف من قاعدة البيانات" : "اتحذف هنا بس لسه متحفظش في قاعدة البيانات — هيتحفظ أول ما الاتصال يرجع");
+        });
         closeModal();
         renderAll();
       }
@@ -788,8 +843,11 @@
         paths["movements/" + mid] = { itemId: mv.itemId, itemName: mv.itemName, type: mv.type, qty: mv.qty, price: mv.price, total: mv.total, reason: mv.reason, note: mv.note, ts: mv.ts };
         paths["items/" + it.id + "/stock"] = newStock;
         if (f.type === "in" && price != null) paths["items/" + it.id + "/price"] = price;
-        dbPatch(paths);
-        toast(f.type === "in" ? "اتسجّل الدخول" : "اتسجّل الخروج");
+        dbPatch(paths).then(function (saved) {
+          toast(saved
+            ? (f.type === "in" ? "اتسجّل الدخول واتحفظ في قاعدة البيانات" : "اتسجّل الخروج واتحفظ في قاعدة البيانات")
+            : "اتسجّل هنا بس لسه متحفظش في قاعدة البيانات — هيتحفظ أول ما الاتصال يرجع");
+        });
         closeModal();
         renderAll();
       }
@@ -808,9 +866,205 @@
         }
         state.movements = state.movements.filter(function (m) { return m.id !== id; });
         state.confirmDelMove = null;
-        dbPatch(paths);
-        toast("اتحذفت الحركة ورجع الرصيد");
+        dbPatch(paths).then(function (saved) {
+          toast(saved ? "اتحذفت الحركة ورجع الرصيد واتحفظ في قاعدة البيانات" : "اتحذفت هنا بس لسه متحفظش في قاعدة البيانات — هيتحفظ أول ما الاتصال يرجع");
+        });
         renderAll();
+      }
+
+      /* ================= تصدير اكسل ================= */
+      // بينزّل ملف xlsx حقيقي (Office Open XML) — مش جدول HTML بامتداد xls —
+      // عشان يفتح ويتعاين عادي على الموبايل في تطبيق اكسل.
+      // الأعمدة مرتبة من اليمين للشمال ترتيباً فعلياً جوّه الشيت: اسم الصنف في
+      // أقصى اليمين والحالة في أقصى الشمال، فالأسماء بتتقرا من اليمين في أي
+      // تطبيق — حتى اللي بيهمل خاصية اتجاه الشيت (rightToLeft).
+      // وجنب كل صنف علامة: برتقالي لو قرب يخلص، حمرا لو خلص.
+      function xlsxEsc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c];
+        });
+      }
+      var CRC_TABLE = null;
+      function crc32(bytes) {
+        if (!CRC_TABLE) {
+          CRC_TABLE = [];
+          for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            CRC_TABLE[n] = c >>> 0;
+          }
+        }
+        var crc = 0xFFFFFFFF;
+        for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      // بيجمع ملفات الـ xlsx في أرشيف ZIP (تخزين من غير ضغط — اكسل بيقراه عادي)
+      function zipStore(files) {
+        var enc = new TextEncoder();
+        var chunks = [], central = [], offset = 0, i, j;
+        var now = new Date();
+        var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+        var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+        function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+        function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+        function push(arr) { for (var t = 0; t < arr.length; t++) chunks.push(arr[t]); }
+        for (i = 0; i < files.length; i++) {
+          var nameBytes = enc.encode(files[i].name);
+          var data = enc.encode(files[i].data);
+          var crc = crc32(data);
+          var local = [].concat(
+            u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+            u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0)
+          );
+          push(local); push(nameBytes); push(data);
+          var cen = [].concat(
+            u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(dosTime), u16(dosDate),
+            u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length),
+            u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset)
+          );
+          for (j = 0; j < cen.length; j++) central.push(cen[j]);
+          for (j = 0; j < nameBytes.length; j++) central.push(nameBytes[j]);
+          offset += local.length + nameBytes.length + data.length;
+        }
+        var end = [].concat(
+          u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+          u32(central.length), u32(offset), u16(0)
+        );
+        var all = chunks.concat(central).concat(end);
+        var out = new Uint8Array(all.length);
+        for (i = 0; i < all.length; i++) out[i] = all[i];
+        return out;
+      }
+      function buildXlsxBytes(items, today) {
+        function strCell(ref, style, text) {
+          return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + xlsxEsc(text) + "</t></is></c>";
+        }
+        function numCell(ref, style, val) {
+          return '<c r="' + ref + '" s="' + style + '"><v>' + val + "</v></c>";
+        }
+        function statusCell(ref, st) {
+          if (st === "ok") return strCell(ref, 3, "متوفر");
+          // لون الكلمة على الخلية نفسها (ستايل 7 برتقالي / 6 أحمر: خط ملوّن +
+          // خلفية فاتحة من نفس اللون) وكمان على الكلمة جوّه النص — عشان اللون
+          // يبان في أي تطبيق اكسل حتى اللي بيتجاهل نوع من التنسيق
+          var dotColor = st === "low" ? "FFF97316" : "FFDC2626";
+          var txtColor = st === "low" ? "FFF97316" : "FFDC2626";
+          var style = st === "low" ? 7 : 6;
+          var label = st === "low" ? "قرب يخلص" : "خلص";
+          return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is>' +
+            '<r><rPr><b/><sz val="14"/><color rgb="' + dotColor + '"/></rPr><t xml:space="preserve">● </t></r>' +
+            '<r><rPr><b/><sz val="11"/><color rgb="' + txtColor + '"/></rPr><t>' + label + "</t></r>" +
+            "</is></c>";
+        }
+        var rows = "";
+        rows += '<row r="1" ht="24" customHeight="1">' + strCell("A1", 2, "جرد مخزون كشري أفندينا — " + today) + "</row>";
+        // ترتيب الأعمدة معكوس فعلياً: الصنف في العمود الأخير (E) فيظهر في أقصى
+        // اليمين، والحالة في العمود الأول (A) في أقصى الشمال — كده القراءة
+        // بتبدأ من اليمين للشمال في أي عارض، من غير اعتماد على إعداد اتجاه الشيت.
+        var heads = ["الحالة", "الوحدة", "الرصيد", "القسم", "الصنف"];
+        var hrow = '<row r="2">';
+        heads.forEach(function (h, i) { hrow += strCell("ABCDE".charAt(i) + "2", 1, h); });
+        rows += hrow + "</row>";
+        items.forEach(function (it, idx) {
+          var r = idx + 3;
+          rows += '<row r="' + r + '">' +
+            statusCell("A" + r, statusOf(it)) +
+            strCell("B" + r, 0, it.unit) +
+            numCell("C" + r, 0, fmt(it.stock)) +
+            strCell("D" + r, 0, it.cat) +
+            strCell("E" + r, 0, it.name) +
+            "</row>";
+        });
+        var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          '<sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A3" sqref="A3"/></sheetView></sheetViews>' +
+          '<sheetFormatPr defaultRowHeight="15"/>' +
+          '<cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="3" width="10" customWidth="1"/><col min="4" max="4" width="22" customWidth="1"/><col min="5" max="5" width="30" customWidth="1"/></cols>' +
+          "<sheetData>" + rows + "</sheetData>" +
+          '<mergeCells count="1"><mergeCell ref="A1:E1"/></mergeCells>' +
+          "</worksheet>";
+        var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          // ترتيب عناصر الخط جوّه styles.xml لازم يكون: الاسم، العريض، الحجم،
+          // اللون — بالترتيب ده بالظبط. أي ترتيب تاني بيخلي تطبيقات اكسل
+          // الصارمة (وعلى رأسها اكسل نفسه) تتجاهل الخط ولونه وترجع للأسود.
+          '<fonts count="6">' +
+          '<font><name val="Calibri"/><sz val="11"/></font>' +
+          '<font><name val="Calibri"/><b/><sz val="11"/><color rgb="FFFFFFFF"/></font>' +
+          '<font><name val="Calibri"/><b/><sz val="14"/><color rgb="FFC9A227"/></font>' +
+          '<font><name val="Calibri"/><sz val="11"/><color rgb="FF15803D"/></font>' +
+          '<font><name val="Calibri"/><b/><sz val="11"/><color rgb="FFDC2626"/></font>' +
+          '<font><name val="Calibri"/><b/><sz val="11"/><color rgb="FFF97316"/></font>' +
+          "</fonts>" +
+          '<fills count="6">' +
+          '<fill><patternFill patternType="none"/></fill>' +
+          '<fill><patternFill patternType="gray125"/></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FF9B1C1C"/><bgColor rgb="FF9B1C1C"/></patternFill></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FF1C1917"/><bgColor rgb="FF1C1917"/></patternFill></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor rgb="FFFEE2E2"/></patternFill></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFFFEDD5"/><bgColor rgb="FFFFEDD5"/></patternFill></fill>' +
+          "</fills>" +
+          '<borders count="2">' +
+          "<border><left/><right/><top/><bottom/><diagonal/></border>" +
+          '<border><left style="thin"><color rgb="FF999999"/></left><right style="thin"><color rgb="FF999999"/></right><top style="thin"><color rgb="FF999999"/></top><bottom style="thin"><color rgb="FF999999"/></bottom><diagonal/></border>' +
+          "</borders>" +
+          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+          '<cellXfs count="8">' +
+          '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          "</cellXfs>" +
+          '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+          "</styleSheet>";
+        var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          "</Types>";
+        var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+          "</Relationships>";
+        var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          '<sheets><sheet name="المخزون" sheetId="1" r:id="rId1"/></sheets>' +
+          "</workbook>";
+        var workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          "</Relationships>";
+        return zipStore([
+          { name: "[Content_Types].xml", data: contentTypes },
+          { name: "_rels/.rels", data: rels },
+          { name: "xl/workbook.xml", data: workbook },
+          { name: "xl/_rels/workbook.xml.rels", data: workbookRels },
+          { name: "xl/worksheets/sheet1.xml", data: sheet },
+          { name: "xl/styles.xml", data: styles }
+        ]);
+      }
+      function exportExcel() {
+        var items = sortedItems();
+        var today = new Date().toLocaleDateString("ar-EG", { timeZone: "Africa/Cairo", day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" });
+        var bytes = buildXlsxBytes(items, today);
+        var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "مخزون-كشري-أفندينا.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        toast("اتنزّل ملف الاكسل");
       }
 
       /* ================= الأحداث ================= */
@@ -821,6 +1075,34 @@
       function scrollToTop() {
         var app = document.getElementById("app");
         if (app) app.scrollTop = 0;
+      }
+      // الشريط بيبدأ دايماً من اليمين للشمال (أول قسم عند الطرف اليمين)
+      // مهما كان متصفح الجهاز: بنرجّع تمرير الشريط لبدايته بعد كل رسم،
+      // ولو الشريط باين في مكانه فوق بنثبّت أول شارة عند حافة البداية (اليمين) صراحةً
+      function fixStripStart() {
+        var apply = function () {
+          var app = document.getElementById("app");
+          var nearTop = !app || app.scrollTop < 240;
+          var strips = document.querySelectorAll("#app .chips");
+          for (var i = 0; i < strips.length; i++) {
+            strips[i].scrollLeft = 0;
+            if (nearTop && state.view === "stock") {
+              var first = strips[i].firstElementChild;
+              if (first && first.scrollIntoView) {
+                try { first.scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" }); } catch (err) {}
+              }
+            }
+          }
+        };
+        if (window.requestAnimationFrame) requestAnimationFrame(apply);
+        else apply();
+      }
+      // يحرّك شريط الأقسام لحد ما القسم المختار يبقى باين في نص الشريط
+      function scrollChipIntoView() {
+        var act = document.querySelector("#stock-top .chip.active");
+        if (act && act.scrollIntoView) {
+          try { act.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (err) {}
+        }
       }
 
       document.addEventListener("click", function (e) {
@@ -868,6 +1150,7 @@
             var cat = el.getAttribute("data-cat");
             state.catFilter = state.catFilter === cat ? null : cat;
             renderView();
+            if (state.catFilter) scrollChipIntoView();
             break;
           }
           case "hist-filter":
@@ -898,6 +1181,9 @@
             break;
           case "refresh":
             loadFromDb();
+            break;
+          case "export-excel":
+            exportExcel();
             break;
           case "modal-close":
             closeModal(); renderAll();
@@ -979,7 +1265,10 @@
       }
 
       document.addEventListener("visibilitychange", function () {
-        if (!document.hidden && state.conn === "online" && !modal) loadFromDb();
+        if (!document.hidden && !modal) loadFromDb();
+      });
+      window.addEventListener("online", function () {
+        if (!modal) loadFromDb();
       });
 
       /* ================= البداية ================= */
